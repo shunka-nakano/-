@@ -1,0 +1,283 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 業務フロー可視化アプリ
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.0.30@1f5ecdef108418a467e54da2dcf5de2cf22b47632abc8633194ac9fb96317ede
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1759752660471-source-1759752783657-target
+      source: '1759752660471'
+      sourceHandle: source
+      target: '1759752783657'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1759752783657-source-1759752869952-target
+      source: '1759752783657'
+      sourceHandle: source
+      target: '1759752869952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 開始
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: manual_text
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: manual_text
+      height: 88
+      id: '1759752660471'
+      position:
+        x: 80
+        y: 283.2024692488981
+      positionAbsolute:
+        x: 80
+        y: 283.2024692488981
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 43310c95-1acf-4774-ae3e-cc8a6b894108
+          role: system
+          text: "あなたは業務プロセス設計の専門家です。\n次の業務手順テキストを、Mermaidのflowchart形式のコードに変換してください。\n\
+            \n入力テキスト:\n{{#1759752660471.manual_text#}}\n\n条件:\n- 左から右に流れる構成（flowchart\
+            \ LR）を使ってください。\n- 各ステップは日本語のままノードとして表してください。\n- 矢印(--> )で業務の順序を表してください。\n\
+            - 出力は以下の形式で、コードブロックも含めて出力してください。\n\n出力形式:\n```mermaid\nflowchart LR\n\
+            \    A[最初の処理] --> B[次の処理]\n    ...\n"
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1759752783657'
+      position:
+        x: 418.6814363004271
+        y: 241.20144644599947
+      positionAbsolute:
+        x: 418.6814363004271
+        y: 241.20144644599947
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1759752783657'
+          - text
+          value_type: string
+          variable: output
+        selected: false
+        title: 終了
+        type: end
+      height: 88
+      id: '1759752869952'
+      position:
+        x: 1050.4293986549396
+        y: 98.27251373623557
+      positionAbsolute:
+        x: 1050.4293986549396
+        y: 98.27251373623557
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\nimport zlib\nimport traceback\n\ndef pako_compress(input_str:\
+          \ str) -> str:\n    \"\"\"zlib圧縮 + base64エンコード（Mermaid.live互換）\"\"\"\n \
+          \   data = zlib.compress(input_str.encode(\"utf-8\"), 9)\n    b64 = base64.urlsafe_b64encode(data).decode(\"\
+          utf-8\")\n    return b64.rstrip(\"=\")\n\ndef main(**kwargs) -> dict:\n\
+          \    \"\"\"\n    DifyのPythonノードで動作する超万能版。\n    - 'mermaid_code' が直接渡される\n\
+          \    - 'args' が文字列 or dict でも動作\n    \"\"\"\n    try:\n        mermaid_code\
+          \ = \"\"\n\n        # 1️⃣ 直接受け取り（通常パターン）\n        if \"mermaid_code\" in\
+          \ kwargs and isinstance(kwargs[\"mermaid_code\"], str):\n            mermaid_code\
+          \ = kwargs[\"mermaid_code\"]\n\n        # 2️⃣ args が dict の場合\n        elif\
+          \ \"args\" in kwargs and isinstance(kwargs[\"args\"], dict):\n         \
+          \   mermaid_code = kwargs[\"args\"].get(\"mermaid_code\", \"\")\n\n    \
+          \    # 3️⃣ args が str（今回のケース）\n        elif \"args\" in kwargs and isinstance(kwargs[\"\
+          args\"], str):\n            # JSONや単純文字列として扱えるかチェック\n            arg_str\
+          \ = kwargs[\"args\"]\n            # JSONとして読めるなら読む\n            try:\n \
+          \               parsed = json.loads(arg_str)\n                if isinstance(parsed,\
+          \ dict) and \"mermaid_code\" in parsed:\n                    mermaid_code\
+          \ = parsed[\"mermaid_code\"]\n                else:\n                  \
+          \  mermaid_code = arg_str\n            except json.JSONDecodeError:\n  \
+          \              # JSONでなければ、そのままテキストとして扱う\n                mermaid_code =\
+          \ arg_str\n\n        if not mermaid_code:\n            return {\"error\"\
+          : \"mermaid_codeが空または解析できません。\"}\n\n        # コードブロック記号を除去\n        cleaned\
+          \ = (\n            mermaid_code.replace(\"```mermaid\", \"\")\n        \
+          \    .replace(\"```\", \"\")\n            .replace(\"出力:\", \"\")\n    \
+          \        .strip()\n        )\n\n        encoded = pako_compress(cleaned)\n\
+          \        url = f\"https://mermaid.live/edit#pako:{encoded}\"\n\n       \
+          \ return {\n            \"message\": \"✅ 業務フロー図が生成されました！\",\n          \
+          \  \"mermaid_live_url\": url,\n            \"preview_code\": cleaned[:200]\
+          \ + \"...\" if len(cleaned) > 200 else cleaned,\n        }\n\n    except\
+          \ Exception as e:\n        return {\n            \"error\": f\"実行中にエラーが発生しました:\
+          \ {e}\",\n            \"traceback\": traceback.format_exc(),\n        }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: コード実行
+        type: code
+        variables:
+        - value_selector:
+          - '1759752783657'
+          - reasoning_content
+          value_type: string
+          variable: args
+      height: 52
+      id: '1759753241508'
+      position:
+        x: 1491.3371919678077
+        y: 463.66306562949177
+      positionAbsolute:
+        x: 1491.3371919678077
+        y: 463.66306562949177
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        author: Dify
+        desc: ''
+        height: 219
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"入力テキスト（マニュアル->テキストにした設定)","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"顧客が問い合わせフォームを送信する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"営業担当が内容を確認し、見積書を作成する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"上司が承認したあと、顧客へ見積書を送付する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"契約が成立したら、請求書を発行し、経理部が支払いを確認する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 385
+      height: 219
+      id: '1759754252068'
+      position:
+        x: 92.59166616582559
+        y: -5.892157263019982
+      positionAbsolute:
+        x: 92.59166616582559
+        y: -5.892157263019982
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 385
+    - data:
+        author: Dify
+        desc: ''
+        height: 332
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"複雑なバーション","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"顧客が問い合わせフォームを送信する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"営業担当が内容を確認し、見積書を作成する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"もし金額が100万円を超える場合は部長の承認を取得する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"承認後、顧客へ見積書を送付する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"顧客が内容を確認し、修正依頼がある場合は営業担当が再見積を行う。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"契約が成立したら、請求書を発行する。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"もし海外取引の場合は、財務部が為替レートを確認し、海外送金申請を行う。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"経理部が支払いを確認し、すべて完了したら営業部に完了通知を送る。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 416
+      height: 332
+      id: '1759754920655'
+      position:
+        x: 489.6475985863344
+        y: -5.892157263019982
+      positionAbsolute:
+        x: 489.6475985863344
+        y: -5.892157263019982
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 416
+    viewport:
+      x: 191.28961951936645
+      y: 301.1888535121977
+      zoom: 0.40237240470407576
+  rag_pipeline_variables: []
